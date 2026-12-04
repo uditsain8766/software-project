@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chowk Kitchen – Menu & Online Ordering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Chowk Kitchen</h1>
+  <button class="cart-btn" id="openCart" aria-label="Open your order">Your order <span id="cartCount">0</span></button>
+</header>
+
+<section class="hero">
+  <p class="hero-big">Hot off the tawa.<br>At your door in 35 minutes.</p>
+  <div class="controls">
+    <input id="search" type="search" placeholder="Search dishes" aria-label="Search dishes">
+    <label class="veg"><input type="checkbox" id="vegOnly"> Veg only</label>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Menu categories"></nav>
+</section>
+
+<main>
+  <div class="grid" id="menu"></div>
+  <p class="empty" id="empty" hidden>No dishes match. Clear the search or switch category.</p>
+</main>
+
+<aside class="drawer" id="drawer" aria-label="Your order" aria-hidden="true">
+  <div class="drawer-head"><h2>Your order</h2><button id="closeCart" aria-label="Close">✕</button></div>
+  <ul id="cartList"></ul>
+  <p class="empty" id="cartEmpty">Your order is empty. Add a dish from the menu.</p>
+  <div class="bill" id="bill">
+    <div><span>Subtotal</span><span id="sub">₹0</span></div>
+    <div><span>GST (5%)</span><span id="gst">₹0</span></div>
+    <div><span>Delivery</span><span id="del">₹0</span></div>
+    <div class="total"><span>Total</span><span id="total">₹0</span></div>
+    <form id="checkout">
+      <input name="name" placeholder="Full name" required>
+      <input name="phone" placeholder="Phone (10 digits)" pattern="[0-9]{10}" required>
+      <textarea name="address" placeholder="Delivery address" rows="2" required></textarea>
+      <button type="submit" class="primary">Place order</button>
+    </form>
+  </div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <h2 id="mTitle">Order placed</h2>
+    <p id="mText"></p>
+    <button class="primary" id="mClose">Back to menu</button>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
